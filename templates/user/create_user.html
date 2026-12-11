@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>create user</title>
+</head>
+<body>
+    <h1>create user</h1>
+    
+    <form method='POST' >
+        {% csrf_token %}
+        <label for="first_name"> first_name</label> <br>  
+        <input name="first_name" type="text"> <br> 
+
+        <label for="last_name"> last_name</label> <br> 
+        <input name="last_name" type="text" > <br>
+
+        <label for="age"> age</label> <br> 
+        <input name="age" type="number"> <br>
+
+        <label for="phone"> phone</label> <br> 
+        <input name="phone" type="phone"> <br>
+        <button type="submit">Save user</button>
+    </form>
+    <a href="{% url "home" %}">cancel</a>
+</body>
+</html>

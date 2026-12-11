@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>update user</title>
+</head>
+<body>
+    <form method='POST' >
+        {% csrf_token %}
+        <label for="first_name"> first_name</label> <br>  
+        <input name="first_name" type="text" value="{{user.first_name}}" > <br> 
+
+        <label for="last_name"> last_name</label> <br> 
+        <input name="last_name" type="text" value="{{user.last_name}}"> <br>
+
+        <label for="age"> age</label> <br> 
+        <input name="age" type="number" value="{{user.age}}"> <br>
+
+        <label for="phone"> phone</label> <br> 
+        <input name="phone" type="phone" value="{{user.phone}}"> <br>
+        <button type="submit">Update user</button>
+    </form>
+    <a href="{% url "home" %}">cancel</a>
+
+</body>
+</html>

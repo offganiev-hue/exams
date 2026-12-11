@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME</title>
+    {% comment %} <link rel="stylesheet" href="{% static 'css/style.css' %}"> {% endcomment %}
+</head>
+<body>
+
+    <h1 style="text-align: center;">user</h1>
+    <table style="align-items: center;">
+        <tr>
+        <td>first name</td>
+        <td>last name</td>
+        <td>age</td>
+        <td>phone</td>
+    </tr>
+    {% for u in users %}
+    <tr>
+        <td>{{u.first_name}}</td>
+               <td>{{u.last_name}}</td>
+            <td>{{u.age}}</td>
+            <td>{{u.phone}}</td>
+            <th><a href="{% url "update_user" u.id %}">update</a></th>
+            <th><a href="{% url "delet_user" u.id %}">delete</a></th>
+
+        </tr>
+        {% endfor %}
+
+
+    </table>
+    <a href="{% url "create_user" %}">create user</a>
+</body>
+</html>
